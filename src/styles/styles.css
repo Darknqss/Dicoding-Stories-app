@@ -1,0 +1,307 @@
+:root {
+  /* Theme */
+  --bg: #0b0f14;
+  --card: #121821;
+  --muted: #93a1b0;
+  --text: #e7ecf3;
+  --accent: #6fb1ff;
+  --accent-2: #7ce3a1;
+  --danger: #ff6b6b;
+
+  /* Layout */
+  --radius: 16px;
+  --gap: 16px;
+
+  /* Font */
+  --font: "Optima", "Cambria", serif;
+}
+
+/* =========================
+   RESET & BASE
+========================= */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Media elements follow container width */
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: #fff;
+  color: #000;
+  border-radius: 8px;
+}
+
+/* =========================
+   HEADER / NAV
+========================= */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10000; /* di atas peta/leaflet */
+  backdrop-filter: saturate(120%) blur(6px);
+  background: rgba(18, 24, 33, 0.8);
+  border-bottom: 1px solid #1f2a38;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.hide-header { transform: translateY(-100%); opacity: 0; }
+
+.top-nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px var(--gap);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  flex-wrap: wrap;            /* turun rapi saat layar sempit */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.menu {
+  margin-left: auto;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 10001;            /* di atas konten */
+}
+.menu a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.menu a:hover,
+.menu a:focus-visible {
+  outline: none;
+  background: #1b2330;
+}
+
+.menu-btn { display: none; }
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.app-main {
+  max-width: 1200px;
+  margin: auto;
+  padding: var(--gap);
+}
+
+.card {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid #1f2a38;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Grids */
+.grid { display: grid; gap: var(--gap); }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.list { display: grid; gap: var(--gap); }
+.list-vertical { display: flex; flex-direction: column; gap: var(--gap); }
+
+/* =========================
+   FORMS
+========================= */
+.form-group { display: grid; gap: 6px; margin-bottom: 12px; }
+label { font-weight: 600; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #2b3a52;
+  background: #0f141c;
+  color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); }
+
+.form-inline { display: flex; align-items: center; gap: 10px; }
+.form-inline input[type="checkbox"] {
+  width: auto; height: auto; margin: 0; transform: scale(1.2);
+}
+
+.form-help { color: var(--muted); font-size: 0.9rem; }
+.form-error {
+  color: #ffd0d0; background: #3a1e1e; border: 1px solid #6a2e2e;
+  padding: 8px; border-radius: 10px;
+}
+.form-success {
+  color: #d7ffe3; background: #143224; border: 1px solid #225a3f;
+  padding: 8px; border-radius: 10px;
+}
+
+/* Alert auto hide */
+.auto-hide { will-change: opacity, height, margin, padding; }
+.fade-out { animation: alertFadeOut 0.35s ease forwards; }
+@keyframes alertFadeOut {
+  to { opacity: 0; height: 0; margin: 0; padding-top: 0; padding-bottom: 0; border-width: 0; }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #07111c;
+  font-weight: 700;
+}
+.btn.small { padding: 6px 10px; font-size: 0.9rem; }
+.btn.secondary { background: #243246; color: var(--text); }
+.btn.ghost { background: transparent; border: 1px solid #2c3a4f; color: var(--text); }
+.btn.danger { background: var(--danger); color: #fff; }
+
+/* =========================
+   MAP (Leaflet)
+========================= */
+#map, .map {
+  width: 100%;
+  height: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid #1f2a38;
+}
+.leaflet-container { z-index: 1; } /* jangan menutup header/menu */
+
+/* =========================
+   STORY ITEM
+========================= */
+.story-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #1f2a38;
+  border-radius: 12px;
+  padding: 10px;
+  background: #0d131c;
+}
+.story-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.story-item.active { outline: 2px solid var(--accent-2); }
+
+/* =========================
+   FOOTER
+========================= */
+.app-footer {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 var(--gap);
+  color: var(--muted);
+}
+
+/* =========================
+   VIEW TRANSITION (fallback)
+========================= */
+@keyframes slide-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.view-enter { animation: slide-fade-in 0.28s ease both; }
+
+/* =========================
+   RESPONSIVE NAV (mobile)
+========================= */
+@media (max-width: 768px) {
+  .menu {
+    display: none;                
+    position: absolute;
+    right: 16px;
+    top: 52px;
+    flex-direction: column;
+    background: #0e141d;
+    padding: 12px;
+    border: 1px solid #1f2a38;
+    border-radius: 12px;
+    z-index: 10001;
+  }
+  .menu-btn {
+    display: inline-flex;
+    background: #1a2533;
+    color: var(--text);
+    border: 1px solid #2b3a52;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+========================= */
+@media (max-width: 768px) {
+  .map { height: 300px; }
+  .story-item { grid-template-columns: 64px 1fr; }
+  .story-item img { width: 64px; height: 64px; }
+  .app-main { padding: 12px; }
+}
+
+@media (min-width: 1400px) {
+  .app-main { max-width: 1400px; }
+  .map { height: 520px; }
+}
+
+/* === Global Toast di atas layar === */
+#toast-wrap{
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000; /* di atas header & peta */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+#toast-wrap .toast{
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: min(560px, 90vw);
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dicoding Stories — SPA</title>
+  <meta name="description" content="SPA berbagi Story Dicoding dengan peta interaktif." />
+
+  <link rel="icon" href="/images/favicon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0b0f14" />
+
+  <link rel="preload" href="/src/styles/styles.css" as="style" />
+  <link rel="stylesheet" href="/src/styles/styles.css" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="app-header" role="banner">
+    <nav aria-label="Navigasi utama" class="top-nav">
+      <a class="brand" href="#/">
+        <img src="/images/logo.png" alt="Logo Dicoding Stories" width="28" height="28" />
+        Dicoding Stories
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu-list" aria-label="Buka menu">☰</button>
+      <ul id="menu-list" class="menu">
+        <li><a href="#/">Beranda</a></li>
+        <li class="auth-nav"><a href="#/login" data-auth="guest">Masuk</a></li>
+        <li><a href="#/about">Tentang</a></li>
+        <li class="register-nav"><a href="#/register">Daftar</a></li>
+        <li class="logout-nav" style="display:none">
+          <button class="btn danger small" type="button" id="logout-btn">Keluar</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <small>&copy; <span id="year"></span> Ida Bagus Agung Wiswa Pramana.</small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="/src/scripts/index.js"></script>
+</body>
+</html>

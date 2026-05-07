@@ -1,0 +1,74 @@
+{
+  "name": "Dicoding Stories",
+  "short_name": "Stories",
+  "description": "SPA berbagi story Dicoding: peta, offline, dan push notification.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#121821",
+  "orientation": "portrait-primary",
+  "lang": "id-ID",
+  "scope": "/",
+
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "/images/screenshot-home.png",
+      "sizes": "1200x675",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tampilan Beranda (Desktop)"
+    },
+    {
+      "src": "/images/screenshot-map.png",
+      "sizes": "1200x675",
+      "type": "image/png",
+      "label": "Tampilan Peta Story (Desktop)"
+    }
+  ],
+
+  "shortcuts": [
+    {
+      "name": "Tambah Story",
+      "short_name": "Tambah",
+      "description": "Langsung buka halaman tambah story",
+      "url": "/#/add",
+      "icons": [{ "src": "/images/shortcut-add-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Lihat Peta",
+      "short_name": "Peta",
+      "description": "Langsung buka halaman beranda dengan peta story",
+      "url": "/#/",
+      "icons": [{ "src": "/images/shortcut-map-96.png", "sizes": "96x96" }]
+    }
+  ],
+
+  "categories": ["photo", "stories", "social", "map"],
+  "id": "/",
+  "dir": "ltr"
+}

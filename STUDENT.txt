@@ -1,0 +1,12 @@
+Name: Ida Bagus Agung Wiswa Pramana
+App: Dicoding Stories (Final Submission)
+Deployment URL: https://dicoding-storiesapp.netlify.app
+
+Kriteria yang sudah : 
+1. SPA + Aksesibilitas + Transisi 
+2. Push Notification (dinamis + action) 
+3. PWA (Installable + Offline + Cache Dinamis) 
+4. IndexedDB (Favorit, Search, Sort, Outbox Sync) 
+5. Deploy Publik 
+
+
